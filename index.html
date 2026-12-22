@@ -56,6 +56,22 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script>
 /* ADD NEW LOOKS AT THE TOP OF THIS LIST */
 const LOOKS = [
+  {id:"chocolate-checks", kicker:"Total look €327.89", title:"Chocolate + checks.", date:"22 Dec 2026", img:"chocolatechecks.jpg", items:[
+    {b:"Massimo Dutti", n:"Short coat with button detail, brown", p:"€159", u:"https://www.massimodutti.com/es/abrigo-corto-detalle-botonadura-l06429731"},
+    {b:"Banoffee BCN", n:"Teresa long skirt, brown and off-white check", p:"€98.90", u:"https://banoffeebcn.com/products/falda-teresa-cuadros-marron"},
+    {b:"H&M", n:"Knee-high boots, dark brown", p:"€69.99", u:"https://www2.hm.com/es_es/productpage.1291826009.html"},]},
+  {id:"gifts-under-100", kicker:"Gift guide", title:"Gifts under €100.", date:"22 Dec 2026", img:"giftsunder100.jpg", items:[
+    {b:"Mango", n:"Fringed scarf, mint green", p:"€19.99", u:"https://shop.mango.com/es/es/p/mujer/bufandas-y-fulares/bufandas/bufanda-terminaciones-flecos/47071332/41/00"},
+    {b:"Massimo Dutti Studio", n:"100% wool knit beanie, lime", p:"€29.95", u:"https://www.massimodutti.com/es/gorro-punto-100-lana--studio-l09919952?cS=520"},
+    {b:"Bimba y Lola", n:"Large knot hoop earrings, gold", p:"€42", u:"https://www.bimbaylola.com/es_es/pendientes-aro-grande-nudo-dorado-271BAB209.10140_DL5.html"},
+    {b:"Sézane", n:"Small printed velvet shopper, copper", p:"€50", u:"https://www.sezane.com/eu-es/product/bolso-shopper-pequeno-de-terciopelo-estampado/cobrizo"},
+    {b:"Mango Home", n:"Square paraffin candle, petrol blue", p:"€25.99", u:"https://shop.mango.com/es/es/p/home/velas-y-candelabros/velas/vela-cuadrada-parafina/37065882/59/00"},]},
+  {id:"christmas-events", kicker:"Style guide · 5 formulas", title:"Christmas events, no new dress needed.", date:"21 Dec 2026", img:"christmasevents.jpg", items:[
+    {b:"Look", n:"Lights on.", p:"See look →", u:"#lightson"},
+    {b:"Look", n:"One neutral. One colour.", p:"See look →", u:"#oneneutral"},
+    {b:"Look", n:"GRWM: Friday dinner.", p:"See look →", u:"#grwm-friday-dinner"},
+    {b:"Look", n:"The jacket.", p:"See look →", u:"#the-jacket"},
+    {b:"Look", n:"The Christmas table.", p:"See look →", u:"#christmas-table"},]},
   {id:"afternoon-at-home", kicker:"Look of the day", title:"Afternoon at home.", date:"17 Dec 2026", img:"afternoonathome.jpg", items:[
     {b:"Zara", n:"Striped knit polo, burgundy & sky blue", p:"€29.95", u:"https://www.zara.com/es/es/polo-punto-rayas-p05536106.html"},
     {b:"Mango", n:"Straight mid-rise jeans", p:"€29.99", u:"https://shop.mango.com/es/es/p/mujer/vaqueros/straight/jeans-rectos-tiro-medio/37034114/TO/00"},
@@ -607,7 +623,7 @@ document.getElementById("looks").innerHTML=LIVE.map(l=>`<section class="look" id
   <span class="kicker">${esc(l.kicker)} · ${esc(l.date)}</span>
   <h2>${esc(l.title)}</h2>
   ${l.img?`<img class="hero" src="${l.img}" alt="Inez wearing ${esc(l.title)}" loading="lazy" onerror="this.remove()">`:""}
-  <ul>${l.items.map(i=>`<li><a href="${i.u}" target="_blank" rel="noopener sponsored"><span><span class="b">${esc(i.b)}</span><span class="n">${esc(i.n)}</span>${i.similar?'<span class="sim">similar</span>':""}</span><span class="p">${esc(i.p)}</span></a></li>`).join("")}</ul>
+  <ul>${l.items.map(i=>`<li><a href="${i.u}"${i.u.startsWith("#")?"":' target="_blank" rel="noopener sponsored"'}><span><span class="b">${esc(i.b)}</span><span class="n">${esc(i.n)}</span>${i.similar?'<span class="sim">similar</span>':""}</span><span class="p">${esc(i.p)}</span></a></li>`).join("")}</ul>
 </section>`).join("");
 </script>
 </body>
